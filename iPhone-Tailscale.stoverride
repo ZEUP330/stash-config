@@ -1,0 +1,6 @@
+#SUBSCRIBED https://raw.githubusercontent.com/ZEUP330/stash-config/main/iPhone-Tailscale.stoverride
+name: Tailscale 设备互联
+proxies: #!append
+  - name: iPhone-Tailscale
+    type: tailscale
+    hostname: iphone-stash
