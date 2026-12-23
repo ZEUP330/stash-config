@@ -1,0 +1,15 @@
+#SUBSCRIBED https://raw.githubusercontent.com/ZEUP330/stash-config/main/iPhone-Tailscale-Test.stoverride
+name: Tailscale 设备互联（代理测试）
+desc: 请先停用原 Tailscale 覆写，保留常用外网与地区分流。控制和中继经新加坡优先组，UDP 可直连。
+proxies: #!append
+  - name: iPhone-Tailscale
+    type: tailscale
+    hostname: iphone-stash
+    dialer-proxy: 新加坡优先-网络故障切换
+    direct-peer-udp: true
+
+proxy-groups: #!append
+  - name: Tailscale
+    type: select
+    proxies:
+      - iPhone-Tailscale
