@@ -4,7 +4,7 @@
 # 关闭旧分流与旧检测覆写；选择规则模式，并打开脚本以运行面板。
 # 各地区组选好节点，空组可能直连。未实机验证；不修改 DNS。
 name: 常用外网与地区分流（省电版）
-desc: ChatGPT、Claude、Google及通用外网新加坡优先；网络故障美国备用。地区拒绝须手动选择。Muse默认美国；美日台常用网站独立分组；未匹配直连。含HTTP检测面板；非解锁检测。
+desc: Gemini默认美国；ChatGPT、Claude、Google及通用外网新加坡优先；网络故障美国备用。地区拒绝须手动选择。Muse默认美国；美日台常用网站独立分组；未匹配直连。含HTTP检测面板；非解锁检测。
 mode: rule
 proxy-groups:
 - name: 自动-新加坡
@@ -79,6 +79,14 @@ proxy-groups:
   - 地区-美国
   - 地区-新加坡
   icon: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/d3b9234dd56f3af5862f06741f0dce101193b3df/png/google.png
+- name: 服务-Gemini
+  type: select
+  proxies:
+  - 自动-美国
+  - 地区-美国
+  - 自动-新加坡
+  - 地区-新加坡
+  icon: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/d3b9234dd56f3af5862f06741f0dce101193b3df/png/google-gemini.png
 - name: 服务-YouTube
   type: select
   proxies:
@@ -202,6 +210,11 @@ rule-providers:
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/anthropic.yaml
+    interval: 86400
+  Custom-Gemini:
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.yaml
     interval: 86400
   Custom-Google:
     behavior: classical
@@ -457,6 +470,7 @@ rules: #!replace
 - DOMAIN-SUFFIX,proton.me,服务-其他外网
 - DOMAIN-SUFFIX,protonmail.com,服务-其他外网
 - DOMAIN-SUFFIX,protonmail.ch,服务-其他外网
+- RULE-SET,Custom-Gemini,服务-Gemini
 - RULE-SET,Custom-Google,服务-Google
 - DOMAIN-SUFFIX,github.com,服务-GitHub
 - DOMAIN-SUFFIX,githubusercontent.com,服务-GitHub
@@ -619,4 +633,4 @@ script-providers:
   Probe-GitHub:
     url: https://raw.githubusercontent.com/ZEUP330/stash-config/main/scripts/http-probe-v2.js
     interval: 86400
-version: 2.1.2
+version: 2.2.0
