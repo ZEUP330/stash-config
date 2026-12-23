@@ -4,3 +4,9 @@ proxies: #!append
   - name: iPhone-Tailscale
     type: tailscale
     hostname: iphone-stash
+
+proxy-groups: #!append
+  - name: Tailscale
+    type: select
+    proxies:
+      - iPhone-Tailscale
