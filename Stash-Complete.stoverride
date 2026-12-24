@@ -35,6 +35,13 @@ proxy-groups:
   interval: 600
   tolerance: 100
   lazy: true
+- name: 自动-香港
+  type: url-test
+  include-all: true
+  filter: '香港|🇭🇰|Hong Kong|HongKong'
+  interval: 600
+  tolerance: 100
+  lazy: true
 - name: 地区-新加坡
   type: select
   include-all: true
