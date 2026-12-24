@@ -74,12 +74,16 @@ https://raw.githubusercontent.com/ZEUP330/stash-config/main/Stash-Complete.stove
 
 ## 更新与边界
 
-- 11 个上游规则集每天检查更新；域名来源包括 MetaCubeX/meta-rules-dat、blackmatrix7/ios_rule_script、Loyalsoldier/clash-rules。
+- 12 个上游规则集每天检查更新；域名来源包括 MetaCubeX/meta-rules-dat、blackmatrix7/ios_rule_script、Loyalsoldier/clash-rules。
 - 本覆写的结构、手动补充域名和检测代码，需要提交本仓库更新后在 Stash 中更新覆写；它们不会由一个后台任务自动研究补全。
 - 不代理整个 AWS、Azure、CloudFront、Auth0 等共享平台；尽量按服务专用域名匹配。
 - `rules: #!replace` 会替换服务商原分流规则。没有默认加入广告拦截，DNS 沿用基础配置。
 - 本地已检查 YAML、策略组和规则引用、规则优先级、新版检测脚本语法、状态分支与响应格式。未做 iOS Stash 实机测试，也未验证所有账号和节点的地区可用性。
 
-## Mac Clash Verge 分流数据
+## Mac 与 iPhone 共用分流
 
-[Clash-Global.json](https://raw.githubusercontent.com/ZEUP330/stash-config/main/Clash-Global.json) 供本机同步脚本读取，包含 AI 分流条件和地区匹配词。它不能直接导入节点订阅。全局脚本保留已有的 AI Suite，缺少时创建可选择的分组。地区顺序为美国、新加坡、香港。设备专用的 DNS 和直连配置由本机维护。
+两端共用 [Stash-Complete.stoverride](./Stash-Complete.stoverride) 中的 `proxy-groups`、`rule-providers` 和 `rules`。iPhone 继续使用原覆写链接。分组选中的节点由各设备独立保存。
+
+Mac 本地同步程序读取同一份覆写，用 [scripts/clash_policy.py](./scripts/clash_policy.py) 转换规则集和测速参数。面板、图标和检测脚本留在 Stash。Mac 的进程规则、DNS、内网直连由本机维护，优先于公共规则。同步写入全局脚本后，Clash Verge 下次重新加载配置时应用更新。
+
+维护公共规则时只编辑 Stash 覆写。运行 `python3 scripts/clash_policy.py`（需要 PyYAML）可更新 [Clash-Verge-Rev.yaml](./Clash-Verge-Rev.yaml) 快照。已使用全局同步的 Mac 无需叠加快照。旧版 Clash-Global.json 仅供旧客户端兼容。
