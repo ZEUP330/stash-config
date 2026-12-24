@@ -79,3 +79,7 @@ https://raw.githubusercontent.com/ZEUP330/stash-config/main/Stash-Complete.stove
 - 不代理整个 AWS、Azure、CloudFront、Auth0 等共享平台；尽量按服务专用域名匹配。
 - `rules: #!replace` 会替换服务商原分流规则。没有默认加入广告拦截，DNS 沿用基础配置。
 - 本地已检查 YAML、策略组和规则引用、规则优先级、新版检测脚本语法、状态分支与响应格式。未做 iOS Stash 实机测试，也未验证所有账号和节点的地区可用性。
+
+## Mac Clash Verge 分流数据
+
+[Clash-Global.json](https://raw.githubusercontent.com/ZEUP330/stash-config/main/Clash-Global.json) 供本机同步脚本读取，包含 AI 分流条件和地区匹配词。它不能直接导入节点订阅。全局脚本保留已有的 AI Suite，缺少时创建可选择的分组。地区顺序为美国、新加坡、香港。设备专用的 DNS 和直连配置由本机维护。
