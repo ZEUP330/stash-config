@@ -4,7 +4,7 @@
 # 关闭旧分流与旧检测覆写；选择规则模式，并打开脚本以运行面板。
 # 各地区组选好节点，空组可能直连。未实机验证；不修改 DNS。
 name: 常用外网与地区分流（省电版）
-desc: Gemini默认日本（仅限Google认可的日本节点）；ChatGPT、Claude、Google及通用外网新加坡优先（自动组优先TCP节点）；网络故障美国备用。微信/腾讯CDN直连；未匹配默认走代理。含HTTP检测面板；非解锁检测。
+desc: Google与Gemini默认日本（仅限Google认可的日本节点）；ChatGPT、Claude及通用外网新加坡优先（自动组优先TCP节点）；网络故障美国备用。微信/腾讯CDN直连；未匹配默认走代理。含HTTP检测面板；非解锁检测。
 mode: rule
 proxy-groups:
 - name: 自动-新加坡
@@ -89,6 +89,7 @@ proxy-groups:
 - name: 服务-Google
   type: select
   proxies:
+  - Gemini-日本
   - 新加坡优先-网络故障切换
   - 地区-美国
   - 地区-新加坡

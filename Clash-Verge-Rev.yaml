@@ -87,6 +87,7 @@ proxy-groups:
 - name: 服务-Google
   type: select
   proxies:
+  - Gemini-日本
   - 新加坡优先-网络故障切换
   - 地区-美国
   - 地区-新加坡

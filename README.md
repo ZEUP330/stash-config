@@ -23,8 +23,8 @@ https://raw.githubusercontent.com/ZEUP330/stash-config/main/Stash-Complete.stove
 
 | 类别 | 默认出口 |
 | --- | --- |
-| ChatGPT、Claude、Google、YouTube、GitHub、其他 AI、开发、协作、通用外网 | 新加坡优先（`自动-新加坡` 排除 `专线`/`IPv6` 节点以优先稳定 TCP，`地区-新加坡` 仍保留全量节点）；网络连通失败时尝试美国 |
-| Gemini、Antigravity | `Gemini-日本`：只选名称匹配 `日本高速N\|BGP\|CUCM` 的节点。2026-12-25 实测，当前服务商的美国、新加坡、英国、台湾节点被 Google 判为不支持地区；换服务商或节点改名后需重测，组为空时手动改选 |
+| ChatGPT、Claude、YouTube、GitHub、其他 AI、开发、协作、通用外网 | 新加坡优先（`自动-新加坡` 排除 `专线`/`IPv6` 节点以优先稳定 TCP，`地区-新加坡` 仍保留全量节点）；网络连通失败时尝试美国 |
+| Google、Gemini、Antigravity | `Gemini-日本`：只选名称匹配 `日本高速N\|BGP\|CUCM` 的节点。2026-12-25 实测，当前服务商全部新加坡/美国节点被 Google 识别为 `google.cn`（导致 iOS Gemini App 经 `服务-Google` 调 OAuth/API 失败）；统一走 `Gemini-日本` 后恢复正常；换服务商或节点改名后需重测，组为空时手动改选 |
 | Muse | 美国；未确认新加坡业务可用性 |
 | Migoo | 新加坡优先；没有据此认定其官方支持地区 |
 | Hulu、Peacock、Pandora 等地区服务 | 美国限定服务组，默认美国；不保证代理 IP 能解锁 |
