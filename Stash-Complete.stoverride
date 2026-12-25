@@ -4,7 +4,7 @@
 # 关闭旧分流与旧检测覆写；选择规则模式，并打开脚本以运行面板。
 # 各地区组选好节点，空组可能直连。未实机验证；不修改 DNS。
 name: 常用外网与地区分流（省电版）
-desc: Gemini默认美国；ChatGPT、Claude、Google及通用外网新加坡优先；网络故障美国备用。地区拒绝须手动选择。Muse默认美国；美日台常用网站独立分组；未匹配直连。含HTTP检测面板；非解锁检测。
+desc: Gemini默认日本（仅限Google认可的日本节点）；ChatGPT、Claude、Google及通用外网新加坡优先；网络故障美国备用。地区拒绝须手动选择。Muse默认美国；美日台常用网站独立分组；未匹配直连。含HTTP检测面板；非解锁检测。
 mode: rule
 proxy-groups:
 - name: 自动-新加坡
@@ -25,6 +25,13 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: '^(?!.*(?:剩余流量|距离下次重置|套餐到期)).*(?:日本|🇯🇵|Japan)'
+  interval: 600
+  tolerance: 100
+  lazy: true
+- name: Gemini-日本
+  type: url-test
+  include-all: true
+  filter: '日本高速\d+\|BGP\|CUCM'
   interval: 600
   tolerance: 100
   lazy: true
@@ -89,6 +96,7 @@ proxy-groups:
 - name: 服务-Gemini
   type: select
   proxies:
+  - Gemini-日本
   - 自动-美国
   - 地区-美国
   - 自动-新加坡

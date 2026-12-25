@@ -24,6 +24,14 @@ proxy-groups:
   tolerance: 100
   lazy: true
   url: https://www.gstatic.com/generate_204
+- name: Gemini-日本
+  type: url-test
+  include-all: true
+  filter: 日本高速\d+\|BGP\|CUCM
+  interval: 600
+  tolerance: 100
+  lazy: true
+  url: https://www.gstatic.com/generate_204
 - name: 自动-台湾
   type: url-test
   include-all: true
@@ -85,6 +93,7 @@ proxy-groups:
 - name: 服务-Gemini
   type: select
   proxies:
+  - Gemini-日本
   - 自动-美国
   - 地区-美国
   - 自动-新加坡
