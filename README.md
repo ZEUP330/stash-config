@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/ZEUP330/stash-config/main/Stash-Complete.stove
 3. 关闭以前修改分流和检测面板的覆写，防止重复及规则冲突。
 4. 选择「规则模式」，打开「脚本」运行检测面板；不需要开启 MitM 或改写。
 5. 在「地区-新加坡」「地区-美国」「地区-日本」「地区-台湾」中分别选择一个真实可用节点。空组可能按直连处理，不要忽略。
-6. 需要保持其他未匹配流量直连时，确保「未匹配流量」选中 `DIRECT`。
+6. 未匹配流量默认走「服务-其他外网」；需要保持其他未匹配流量直连时，可在「未匹配流量」手动切到 `DIRECT`。
 
 首次下载规则集或检测脚本失败时，可暂时用原订阅的全局代理完成下载，再切回规则模式。不要将本覆写作为节点订阅导入。
 
@@ -23,15 +23,15 @@ https://raw.githubusercontent.com/ZEUP330/stash-config/main/Stash-Complete.stove
 
 | 类别 | 默认出口 |
 | --- | --- |
-| ChatGPT、Claude、Google、YouTube、GitHub、其他 AI、开发、协作、通用外网 | 新加坡优先；网络连通失败时尝试美国 |
+| ChatGPT、Claude、Google、YouTube、GitHub、其他 AI、开发、协作、通用外网 | 新加坡优先（`自动-新加坡` 排除 `专线`/`IPv6` 节点以优先稳定 TCP，`地区-新加坡` 仍保留全量节点）；网络连通失败时尝试美国 |
 | Gemini、Antigravity | `Gemini-日本`：只选名称匹配 `日本高速N\|BGP\|CUCM` 的节点。2026-12-25 实测，当前服务商的美国、新加坡、英国、台湾节点被 Google 判为不支持地区；换服务商或节点改名后需重测，组为空时手动改选 |
 | Muse | 美国；未确认新加坡业务可用性 |
 | Migoo | 新加坡优先；没有据此认定其官方支持地区 |
 | Hulu、Peacock、Pandora 等地区服务 | 美国限定服务组，默认美国；不保证代理 IP 能解锁 |
 | 美国购物等普通网站 | 新加坡优先，可手动改美国 |
 | 日本网站、台湾网站 | 对应地区节点，可手动更换 |
-| 国内及局域网 | 按规则直连 |
-| 未匹配 | 默认直连，可手动改代理 |
+| 国内、微信及局域网 | 按规则直连（含微信/腾讯 CDN 域名 `weixin.qq.com`、`qpic.cn` 等） |
+| 未匹配 | 默认走代理（`服务-其他外网`），可手动改 `DIRECT` |
 
 `fallback` 判断网络连通，不理解网页中的“地区不支持”、账号资格、付款地区或片库授权。遇到这些情况，只切换对应服务组；不能承诺自动切美国就恢复服务。
 
@@ -85,6 +85,6 @@ https://raw.githubusercontent.com/ZEUP330/stash-config/main/Stash-Complete.stove
 
 两端共用 [Stash-Complete.stoverride](./Stash-Complete.stoverride) 中的 `proxy-groups`、`rule-providers` 和 `rules`。iPhone 继续使用原覆写链接。分组选中的节点由各设备独立保存。
 
-Mac 本地同步程序读取同一份覆写，用 [scripts/clash_policy.py](./scripts/clash_policy.py) 转换规则集和测速参数。面板、图标和检测脚本留在 Stash。Mac 的进程规则、DNS、内网直连由本机维护，优先于公共规则。同步写入全局脚本后，Clash Verge 下次重新加载配置时应用更新。
+Mac 本地同步程序读取同一份覆写，用 [scripts/clash_policy.py](./scripts/clash_policy.py) 转换规则集和测速参数。面板、图标和检测脚本留在 Stash。Mac 的进程规则（含微信直连）、`fake-ip-filter`（含微信/公司域名）、DNS 与 IPv6 清理、内网直连由本机维护，优先于公共规则。同步写入全局脚本后，Clash Verge 下次重新加载配置时应用更新。
 
 维护公共规则时只编辑 Stash 覆写。运行 `python3 scripts/clash_policy.py`（需要 PyYAML）可更新 [Clash-Verge-Rev.yaml](./Clash-Verge-Rev.yaml) 快照。已使用全局同步的 Mac 无需叠加快照。旧版 Clash-Global.json 仅供旧客户端兼容。

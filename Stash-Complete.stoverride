@@ -4,13 +4,13 @@
 # 关闭旧分流与旧检测覆写；选择规则模式，并打开脚本以运行面板。
 # 各地区组选好节点，空组可能直连。未实机验证；不修改 DNS。
 name: 常用外网与地区分流（省电版）
-desc: Gemini默认日本（仅限Google认可的日本节点）；ChatGPT、Claude、Google及通用外网新加坡优先；网络故障美国备用。地区拒绝须手动选择。Muse默认美国；美日台常用网站独立分组；未匹配直连。含HTTP检测面板；非解锁检测。
+desc: Gemini默认日本（仅限Google认可的日本节点）；ChatGPT、Claude、Google及通用外网新加坡优先（自动组优先TCP节点）；网络故障美国备用。微信/腾讯CDN直连；未匹配默认走代理。含HTTP检测面板；非解锁检测。
 mode: rule
 proxy-groups:
 - name: 自动-新加坡
   type: url-test
   include-all: true
-  filter: '^(?!.*(?:剩余流量|距离下次重置|套餐到期)).*(?:新加坡|🇸🇬|Singapore)'
+  filter: '^(?!.*(?:剩余流量|距离下次重置|套餐到期|专线|IPv6)).*(?:新加坡|🇸🇬|Singapore)'
   interval: 600
   tolerance: 100
   lazy: true
@@ -156,8 +156,8 @@ proxy-groups:
 - name: 未匹配流量
   type: select
   proxies:
-  - DIRECT
   - 服务-其他外网
+  - DIRECT
 - name: 地区-日本
   type: select
   include-all: true
@@ -313,6 +313,15 @@ rules: #!replace
 - DOMAIN-SUFFIX,moomoobull.com,DIRECT
 - DOMAIN-SUFFIX,moomooequity.com,DIRECT
 - DOMAIN-SUFFIX,moomootrustee.com,DIRECT
+# 微信及腾讯图片/静态 CDN：显式直连，避免走 GEOIP/代理导致发图或长连接失败
+- DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+- DOMAIN-SUFFIX,wx.qq.com,DIRECT
+- DOMAIN-SUFFIX,wechat.com,DIRECT
+- DOMAIN-SUFFIX,qpic.cn,DIRECT
+- DOMAIN-SUFFIX,qlogo.cn,DIRECT
+- DOMAIN-SUFFIX,weixinbridge.com,DIRECT
+- DOMAIN-SUFFIX,tenpay.com,DIRECT
+- DOMAIN-SUFFIX,servicewechat.com,DIRECT
 - DOMAIN-SUFFIX,muse.ai,服务-Muse
 - DOMAIN-SUFFIX,migoo.ai,服务-Migoo
 - DOMAIN-SUFFIX,chatgpt.com,服务-ChatGPT
@@ -533,6 +542,8 @@ rules: #!replace
 - IP-CIDR,91.108.16.0/22,服务-社交与通信,no-resolve
 - IP-CIDR,91.108.56.0/22,服务-社交与通信,no-resolve
 - IP-CIDR,149.154.160.0/20,服务-社交与通信,no-resolve
+- IP-CIDR,1.1.1.1/32,服务-其他外网,no-resolve
+- IP-CIDR,8.8.8.8/32,服务-其他外网,no-resolve
 - RULE-SET,Custom-Proxy,服务-其他外网
 - RULE-SET,Custom-Direct,DIRECT
 - GEOIP,CN,DIRECT
